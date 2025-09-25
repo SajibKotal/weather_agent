@@ -1,0 +1,5 @@
+__pycache__
+venv
+uvicorn.txt
+requirements.txt
+.env
