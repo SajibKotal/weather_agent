@@ -51,10 +51,20 @@ const handleChat = () => {
     chatbox.appendChild(incomingChatLi);
     chatbox.scrollTo(0, chatbox.scrollHeight);
     generateResponse(incomingChatLi);
-    }, 600);
+    }, 200);
 };
 
 sendChatBtn.addEventListener("click", handleChat);
+// Enter to send, Shift+Enter for newline
+chatInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        if (!e.shiftKey) {
+            e.preventDefault(); // prevent newline
+            handleChat();       // send message
+        }
+        // Shift+Enter → allow newline
+    }
+});
 
 function cancel() {
     chatWidget.style.display = "none";
