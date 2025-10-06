@@ -107,10 +107,10 @@ class AskWeather:
 
         # Securely prompt for the API key
 
-        API_KEY = os.getenv("GOOGLE_GEMENI_API_KEY")
+        API_KEY = os.getenv("GOOGLE_GEMINI_API_KEY")
 
         # Initialize the model
-        llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash", temperature=0, api_key=API_KEY)
+        llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0, api_key=API_KEY)
 
         llm_with_tools = llm.bind_tools(TOOLS)
         SYSTEM_PROMPT = """You are a smart Weather Assistant.
